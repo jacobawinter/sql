@@ -6,8 +6,8 @@
 --SELECT
 /* 1. Write a query that returns everything in the customer table. */
 --QUERY 1
-
-
+SELECT *
+FROM customer;
 
 
 --END QUERY
@@ -17,7 +17,10 @@
 sorted by customer_last_name, then customer_first_ name. */
 --QUERY 2
 
-
+SELECT * 
+FROM customer
+ORDER BY customer_last_name, customer_first_name
+LIMIT 10;
 
 
 --END QUERY
@@ -27,6 +30,10 @@ sorted by customer_last_name, then customer_first_ name. */
 /* 1. Write a query that returns all customer purchases of product IDs 4 and 9. 
 Limit to 25 rows of output. */
 
+SELECT *
+FROM customer_purchases
+WHERE product_id IN (4,9)
+LIMIT 25;
 
 
 /*2. Write a query that returns all customer purchases and a new calculated column 'price' (quantity * cost_to_customer_per_qty), 
@@ -37,7 +44,11 @@ Limit to 25 rows of output.
 */
 --QUERY 3
 
-
+SELECT *
+,quantity*cost_to_customer_per_qty as price
+FROM customer_purchases
+WHERE customer_id BETWEEN 8 AND 10
+LIMIT 25;
 
 
 --END QUERY
@@ -50,7 +61,13 @@ columns and add a column called prod_qty_type_condensed that displays the word �
 if the product_qty_type is “unit,” and otherwise displays the word “bulk.” */
 --QUERY 4
 
-
+SELECT product_id, product_name
+,CASE product_qty_type
+	WHEN 'unit' THEN 'unit'
+	ELSE 'bulk'
+	END 
+	AS product_qty_type_condensed
+FROM  product;
 
 
 --END QUERY
@@ -61,7 +78,14 @@ add a column to the previous query called pepper_flag that outputs a 1 if the pr
 contains the word “pepper” (regardless of capitalization), and otherwise outputs 0. */
 --QUERY 5
 
-
+SELECT product_id, product_name
+,CASE product_qty_type
+	WHEN 'unit' THEN 'unit'
+	ELSE 'bulk'
+	END 
+	AS product_qty_type_condensed
+, product_name LIKE '%pepper%' as pepper_flag
+FROM  product;
 
 
 --END QUERY
@@ -73,6 +97,13 @@ vendor_id field they both have in common, and sorts the result by market_date, t
 Limit to 24 rows of output. */
 --QUERY 6
 
+SELECT * --defaulting to all columns selected
+FROM vendor as v
+ INNER JOIN  vendor_booth_assignments as vb
+ ON v.vendor_id = vb.vendor_id
+ORDER BY market_date, vendor_name
+ LIMIT 24;
+ 
 
 
 
@@ -87,8 +118,12 @@ Limit to 24 rows of output. */
 at the farmer’s market by counting the vendor booth assignments per vendor_id. */
 --QUERY 7
 
-
-
+SELECT v.vendor_id,vendor_name,
+COUNT(booth_number)
+FROM vendor as v
+ INNER JOIN  vendor_booth_assignments as vb
+ ON v.vendor_id = vb.vendor_id
+GROUP BY v.vendor_id;
 
 --END QUERY
 
@@ -100,6 +135,15 @@ of customers for them to give stickers to, sorted by last name, then first name.
 HINT: This query requires you to join two tables, use an aggregate function, and use the HAVING keyword. */
 --QUERY 8
 
+SELECT 
+customer_last_name, customer_first_name
+,SUM(quantity*cost_to_customer_per_qty) as spent
+FROM customer_purchases as p
+INNER JOIN customer as c
+ON p.customer_id = c.customer_id
+GROUP BY p.customer_id
+HAVING spent > 2000
+ORDER BY customer_last_name, customer_first_name;
 
 
 
@@ -118,10 +162,14 @@ When inserting the new vendor, you need to appropriately align the columns to be
 VALUES(col1,col2,col3,col4,col5) 
 */
 --QUERY 9
+DROP TABLE IF EXISTS temp.new_vendor;
+
+CREATE TABLE temp.new_vendor AS
+SELECT * FROM vendor;
 
 
-
-
+INSERT INTO temp.new_vendor 
+VALUES(10, 'Thomass Superfood Store','Fresh Focused','Thomas','Rosenthal');
 --END QUERY
 
 
