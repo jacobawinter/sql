@@ -209,5 +209,9 @@ Consider, for example, concepts of fariness, inequality, social structures, marg
 
 
 ```
-Your thoughts...
+Many ways!
+
+I used to work at a nonprofit offering services to immigrants and refugees. Federal funding covered our services to recognized immigrants, but it was only because of our partnership with the local school board that we were permitted to extend our services to refugee claimants. However, this forced us to create an additional administrative layer- the federal funder's database allowed staff to enter their services to permanent residents and other newcomers but refugee claimants didn't have the requisite documents for that system. 
+My first job was building a microsoft access database to track our service to refugee claimants. This was much complicated by the fact that many did not know their date of birth (and so used Jan 1) and names were transliterated in multiple spellings. While we chose to have a single field for 'country' many of our clients were legally stateless or had valid ties to multiple countries. Dividing groups into discrete "households" has also difficult. This was a population that was very hard to fit into a database schema.
 ```
+
