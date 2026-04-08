@@ -56,7 +56,13 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
 ```
-Your answer...
+Overwrite (Type 1)
+First, we could have a single record for each customer, with relevant address fields (street, postal code, city, etc). When a customer updates their address, this is overwritten
+
+Constant update (Type 2)
+We can have a separate table for customer address, which records only customer_id (one to many) and the relevant address fields. When a user updates their info (perhaps through their online profile or when completing an order), we can add a row indicating the new address. When we want to know customer addresses, we run a query selecting the most recent addresses from the list for each customer.
+
+If I'm running a small bookstore, I might choose to have a main address column that is overwritten, as I'm not super interested in my customer's movements, and I can't expect a case where knowing a customer's previous address would help my business. However, I would still collect a shipping address for each order, that may update over time.
 ```
 
 ***
@@ -191,5 +197,5 @@ Consider, for example, concepts of labour, bias, LLM proliferation, moderating c
 
 
 ```
-Your thoughts...
+I've spent a bunch of time labelling data as part of my dissertation research. It is an excrutiatingly boring process, but one in which I learn quite deeply the nature of the data I'm working with (in my case Zambian parliamentary debates). I've recently tried giving a prompt to an open-weight LLM to label my data, which requires only a detailed prompt, and no training data (though I'm still labelling to benchmark performance against traditional ML models). It is hard to determine when and how ethics enter this conversation. I can see that pretrained LLMs with few-shot classification will probably outperform old school neural nets and even encoder models for classification performance. However, I am still relying on a vast set of "hidden" training data. For me, using an open weight model is important for reproducibility, but if I stop the work of labelling training data, I will miss the deep contextual knowledge I gain from labelling it myself.
 ```
